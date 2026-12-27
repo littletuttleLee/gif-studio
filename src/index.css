@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-studio-bg: #0b0d12;
+  --color-studio-panel: #131720;
+  --color-studio-panel-hover: #1a202c;
+  --color-studio-border: #232938;
+  --color-studio-accent: #6366f1;
+  --color-studio-accent-secondary: #8b5cf6;
+}
+
+:root {
+  color-scheme: dark;
+  --studio-bg: #0b0d12;
+  --studio-panel: #131720;
+  --studio-border: #232938;
+  --studio-accent: #6366f1;
+  --studio-accent-secondary: #8b5cf6;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--studio-bg);
+  color: #e2e8f0;
+  font-family:
+    'Inter',
+    'Noto Sans TC',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+
+/* Custom Dark Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2d3548 #0b0d12;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0d12;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #2d3548;
+  border-radius: 9999px;
+  border: 2px solid #0b0d12;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #414d69;
+}
+
+/* Custom Dark Range Sliders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range']:focus {
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #232938;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -4px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+}
+
+input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #232938;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+input[type='range']::-moz-range-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+}
+
+input[type='range']:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Transparent Preview Checkerboard */
+.checkerboard,
+.bg-checkerboard {
+  background-color: #131720;
+  background-image:
+    linear-gradient(45deg, #1d2332 25%, transparent 25%),
+    linear-gradient(-45deg, #1d2332 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1d2332 75%),
+    linear-gradient(-45deg, transparent 75%, #1d2332 75%);
+  background-size: 16px 16px;
+  background-position:
+    0 0,
+    0 8px,
+    8px -8px,
+    -8px 0;
+}
